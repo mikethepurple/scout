@@ -1,0 +1,46 @@
+{
+  "name": "scout",
+  "version": "1.1.0",
+  "displayName": "Scout — Startup Research Engine",
+  "description": "Research startups within industry verticals. Multi-agent pipeline discovers, verifies, and enriches 15-50 companies per topic with structured financial data.",
+  "author": {
+    "name": "mikethepurple",
+    "github": "mikethepurple"
+  },
+  "category": "research",
+  "tags": ["research", "startups", "competitive-intelligence", "market-research", "due-diligence"],
+  "license": "MIT",
+  "skills": [
+    {
+      "name": "research-startups",
+      "path": ".claude/skills/research-startups/SKILL.md",
+      "description": "Full research run on an industry vertical — discovers, verifies, and enriches startups"
+    },
+    {
+      "name": "refresh-research",
+      "path": ".claude/skills/refresh-research/SKILL.md",
+      "description": "Find new startups for an existing research topic and append to the file"
+    },
+    {
+      "name": "sync-sheets",
+      "path": ".claude/skills/sync-sheets/SKILL.md",
+      "description": "Optional: Push research results to Google Sheets (requires setup)"
+    }
+  ],
+  "env": [
+    {
+      "name": "SCOUT_GOOGLE_CREDENTIALS",
+      "description": "Path to Google service account JSON key (only needed for /sync-sheets)",
+      "required": false
+    },
+    {
+      "name": "SCOUT_SHEET_ID",
+      "description": "Google Sheet ID to sync results to (only needed for /sync-sheets)",
+      "required": false
+    }
+  ],
+  "postInstall": {
+    "createDirs": ["research"],
+    "message": "Scout installed! Run /research-startups [topic] to start researching. See SETUP.md for optional Google Sheets sync."
+  }
+}
